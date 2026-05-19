@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adversarial RF Mitigator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-blob blob-1"></div>
+    <div class="background-blob blob-2"></div>
+
+    <div class="dashboard-container">
+        <header class="glass-panel">
+            <div class="header-content">
+                <h1>Drone Mesh Network - RF Defense System</h1>
+                <div class="status-indicator">
+                    <span class="pulse"></span>
+                    <span id="connection-status">System Active</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid-layout">
+            <!-- Left Column: Controls & Alert Log -->
+            <div class="column">
+                <section class="glass-panel controls">
+                    <h2>Threat Simulator</h2>
+                    <div class="button-group">
+                        <button onclick="setJammer(0)" class="btn normal">Normal Traffic</button>
+                        <button onclick="setJammer(1)" class="btn danger">Simulate Spot Jamming</button>
+                        <button onclick="setJammer(2)" class="btn danger">Simulate Sweep Jamming</button>
+                        <button onclick="setJammer(3)" class="btn danger">Simulate Barrage Jamming</button>
+                    </div>
+                </section>
+                <section class="glass-panel controls">
+                    <h2>Adaptive Mitigation</h2>
+                    <div class="adaptive-grid">
+                        <select id="adaptive-drone-select"></select>
+                        <input id="adaptive-channel-input" type="number" min="0" max="9" placeholder="Channel" />
+                        <button onclick="applyChannelHop()" class="btn normal">Apply Channel Hop</button>
+                        <input id="adaptive-power-input" type="number" min="0" max="30" placeholder="Power dBm" />
+                        <button onclick="boostPower()" class="btn normal">Boost Power</button>
+                    </div>
+                </section>
+
+                <section class="glass-panel logs">
+                    <h2>AI Mitigation Logs</h2>
+                    <ul id="mitigation-log">
+                        <li>[SYSTEM] Listening for threats...</li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Middle Column: Mesh Topology -->
+            <div class="column main-panel glass-panel">
+                <h2>Mesh Topology & Drone Status</h2>
+                <div class="canvas-container live-canvas">
+                    <canvas id="meshCanvas" width="1000" height="360"></canvas>
+                </div>
+                <div class="twin-card">
+                    <h3>Digital Twin Mirror</h3>
+                    <div class="canvas-container twin-canvas">
+                        <canvas id="twinCanvas" width="1000" height="240"></canvas>
+                    </div>
+                    <div id="twin-details" class="drone-details"></div>
+                </div>
+                <div id="drone-details" class="drone-details">
+                    <!-- Dynamic drone details injected via JS -->
+                </div>
+            </div>
+
+            <!-- Right Column: RF Spectrogram -->
+            <div class="column glass-panel">
+                <h2>RF Spectrum Analyzer</h2>
+                <div class="chart-container">
+                    <canvas id="spectrogramChart"></canvas>
+                </div>
+                <div class="info-card">
+                    <h3>CNN Detector Output</h3>
+                    <div id="detected-threat" class="threat-level safe">NO THREAT DETECTED</div>
+                </div>
+                <div class="info-card">
+                    <h3>Edge AI Alerts</h3>
+                    <div id="edge-alerts" class="recommendation-card">Edge AI status not available yet</div>
+                </div>
+                <div class="info-card">
+                    <h3>Hardware & Environment</h3>
+                    <div id="environment-status" class="health-grid"></div>
+                    <div id="hardware-status" class="security-status"></div>
+                </div>
+                <div class="info-card">
+                    <h3>Mitigation Recommendation</h3>
+                    <div id="recommendation-card" class="recommendation-card">No recommendation available</div>
+                    <button id="apply-recommendation" class="btn normal" onclick="applyRecommendation()" disabled>Apply Recommended Channel</button>
+                </div>
+                <div class="info-card smart-insights">
+                    <h3>Smart Network Insights</h3>
+                    <div id="health-metrics" class="health-grid"></div>
+                    <div id="security-status" class="security-status"></div>
+                </div>
+                <div class="info-card">
+                    <h3>Mitigation History</h3>
+                    <ul id="recommendation-history" class="history-list"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/dashboard/app.js?v=2"></script>
+</body>
+</html>
